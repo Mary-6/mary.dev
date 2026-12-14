@@ -1,0 +1,5 @@
+@extends('layouts.admin')
+@section('content')
+<div class="top"><h1>{{ $config['label'] }}</h1><a class="btn" href="{{ route('admin.resource.create',$resource) }}">Add new</a></div>
+<div class="card"><table><thead><tr>@foreach($config['columns'] as $column)<th>{{ ucfirst(str_replace('_',' ',$column)) }}</th>@endforeach<th>Actions</th></tr></thead><tbody>@forelse($items as $item)<tr>@foreach($config['columns'] as $column)<td>@if(is_bool($item->{$column}) || in_array($column,['visible'])){{ $item->{$column} ? 'Yes':'No' }}@else{{ \Illuminate\Support\Str::limit((string)$item->{$column},90) }}@endif</td>@endforeach<td><div class="actions"><a class="small" href="{{ route('admin.resource.edit',[$resource,$item->id]) }}">Edit</a><form method="post" action="{{ route('admin.resource.destroy',[$resource,$item->id]) }}" onsubmit="return confirm('Delete this item?')">@csrf @method('delete')<button class="small danger" type="submit">Delete</button></form></div></td></tr>@empty<tr><td colspan="9">No items yet.</td></tr>@endforelse</tbody></table><div style="margin-top:18px">{{ $items->links() }}</div></div>
+@endsection

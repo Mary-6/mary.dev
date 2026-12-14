@@ -1,0 +1,5 @@
+@extends('layouts.admin')
+@section('content')
+<div class="top"><h1>Contact messages</h1></div>
+<div class="card"><table><thead><tr><th>Sender</th><th>Subject</th><th>Message</th><th>Received</th><th>Actions</th></tr></thead><tbody>@forelse($messages as $message)<tr class="{{ $message->is_read ? '' : 'unread' }}"><td>{{ $message->name }}<br><a href="mailto:{{ $message->email }}">{{ $message->email }}</a></td><td>{{ $message->subject }}</td><td>{{ \Illuminate\Support\Str::limit($message->message,180) }}</td><td>{{ $message->created_at->diffForHumans() }}</td><td><div class="actions">@if(!$message->is_read)<form method="post" action="{{ route('admin.messages.read',$message) }}">@csrf @method('patch')<button class="small">Mark read</button></form>@endif<form method="post" action="{{ route('admin.messages.destroy',$message) }}" onsubmit="return confirm('Delete this message?')">@csrf @method('delete')<button class="small danger">Delete</button></form></div></td></tr>@empty<tr><td colspan="5">No messages yet.</td></tr>@endforelse</tbody></table><div style="margin-top:18px">{{ $messages->links() }}</div></div>
+@endsection

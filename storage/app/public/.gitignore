@@ -1,0 +1,8 @@
+*
+!.gitignore
+!profile/
+!cv/
+profile/*
+!profile/profile-photo.jpeg
+cv/*
+!cv/marydev-cv.pdf
