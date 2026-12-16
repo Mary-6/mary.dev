@@ -36,6 +36,13 @@ class ExampleTest extends TestCase
         $this->get('/cv/download')->assertOk()->assertHeader('Content-Type', 'application/pdf');
     }
 
+    public function test_public_storage_files_are_served_without_a_symlink(): void
+    {
+        $this->seedPortfolio();
+
+        $this->get('/storage/profile/profile-photo.jpeg')->assertOk()->assertHeader('Content-Type', 'image/jpeg');
+    }
+
     public function test_contact_message_can_be_submitted(): void
     {
         $this->seedPortfolio();
