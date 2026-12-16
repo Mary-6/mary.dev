@@ -5,7 +5,7 @@
     <div class="container">
         <a class="small-btn" href="{{ route('home') }}#projects">Back to projects</a>
         <div class="grid2" style="margin-top:28px;align-items:start">
-            <div class="card project" style="padding:0"><div class="preview" style="height:340px">@if($project->screenshot_path)<img src="{{ asset('storage/'.$project->screenshot_path) }}" alt="{{ $project->title }} preview">@else{{ strtoupper(substr($project->title,0,1)) }}@endif</div></div>
+            <div class="card project" style="padding:0"><div class="preview" style="height:340px">@if($project->screenshot_path)<img src="{{ Storage::disk('public')->url($project->screenshot_path) }}" alt="{{ $project->title }} preview">@else{{ strtoupper(substr($project->title,0,1)) }}@endif</div></div>
             <div>
                 <span class="kicker">{{ $project->category }}</span><h2>{{ $project->title }}</h2><p>{{ $project->description }}</p>
                 @if($project->contribution)<h3>My contribution</h3><p>{!! nl2br(e($project->contribution)) !!}</p>@endif

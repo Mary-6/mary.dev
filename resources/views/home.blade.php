@@ -20,7 +20,7 @@
             </div>
         </div>
         <div class="portrait">
-            @if($settings['profile_photo'] ?? false)<img src="{{ asset('storage/'.$settings['profile_photo']) }}" alt="Professional profile photograph of {{ $settings['full_name'] ?? 'MANYI-JI BIH FRU' }}">@else<span class="initials">MB</span>@endif
+            @if($settings['profile_photo'] ?? false)<img src="{{ Storage::disk('public')->url($settings['profile_photo']) }}" alt="Professional profile photograph of {{ $settings['full_name'] ?? 'MANYI-JI BIH FRU' }}">@else<span class="initials">MB</span>@endif
         </div>
     </div>
 </section>
@@ -60,7 +60,7 @@
         <div class="grid3">
             @foreach($projects as $project)
                 <article class="card project">
-                    <div class="preview">@if($project->screenshot_path)<img src="{{ asset('storage/'.$project->screenshot_path) }}" alt="{{ $project->title }} preview">@else{{ strtoupper(substr($project->title,0,1)) }}@endif</div>
+                    <div class="preview">@if($project->screenshot_path)<img src="{{ Storage::disk('public')->url($project->screenshot_path) }}" alt="{{ $project->title }} preview">@else{{ strtoupper(substr($project->title,0,1)) }}@endif</div>
                     <div class="project-body">
                         <span class="kicker">{{ $project->category }}</span><h3>{{ $project->title }}</h3><p class="muted">{{ \Illuminate\Support\Str::limit($project->description, 150) }}</p>
                         @if($project->technologies)<div>@foreach(array_filter(array_map('trim', explode(',', $project->technologies))) as $tech)<span class="pill">{{ $tech }}</span>@endforeach</div>@endif
@@ -102,7 +102,7 @@
 <section class="section alt" id="cv">
     <div class="container grid2">
         <div><span class="kicker">Downloadable CV</span><h2>A concise professional CV for employers and clients.</h2><p class="muted">The CV is publicly downloadable and can be replaced from the secure administration area.</p></div>
-        <div class="cv-box"><h3>{{ $settings['full_name'] ?? '' }}</h3><p>{{ $settings['headline'] ?? '' }}</p><p class="muted">{{ $settings['location'] ?? '' }} · {{ $settings['email'] ?? '' }}</p>@if($settings['cv_path'] ?? false)<iframe title="CV preview" src="{{ asset('storage/'.$settings['cv_path']) }}" style="width:100%;height:360px;border:1px solid var(--line);border-radius:16px;background:white"></iframe><p><a class="btn primary" href="{{ route('cv.download') }}">Download CV PDF</a></p>@else<p class="muted">CV PDF will be available here after upload.</p>@endif</div>
+        <div class="cv-box"><h3>{{ $settings['full_name'] ?? '' }}</h3><p>{{ $settings['headline'] ?? '' }}</p><p class="muted">{{ $settings['location'] ?? '' }} · {{ $settings['email'] ?? '' }}</p>@if($settings['cv_path'] ?? false)<iframe title="CV preview" src="{{ Storage::disk('public')->url($settings['cv_path']) }}" style="width:100%;height:360px;border:1px solid var(--line);border-radius:16px;background:white"></iframe><p><a class="btn primary" href="{{ route('cv.download') }}">Download CV PDF</a></p>@else<p class="muted">CV PDF will be available here after upload.</p>@endif</div>
     </div>
 </section>
 

@@ -19,6 +19,7 @@ class ExampleTest extends TestCase
 
         $this->get('/')->assertOk()
             ->assertSee('Building Digital Solutions')
+            ->assertSee('/media/profile/profile-photo.jpeg')
             ->assertSee('Computer Software Engineer | Full-Stack Web Developer | Customer Support Specialist | Copywriter')
             ->assertSee('BACHELOR’S DEGREE IN COMPUTER SOFTWARE ENGINEERING')
             ->assertSee('Second Class Upper Division')
@@ -36,14 +37,11 @@ class ExampleTest extends TestCase
         $this->get('/cv/download')->assertOk()->assertHeader('Content-Type', 'application/pdf');
     }
 
-    public function test_public_storage_files_are_served_without_a_symlink(): void
+    public function test_public_storage_files_are_served_from_media_urls(): void
     {
         $this->seedPortfolio();
 
-        $this->assertFileExists(public_path('storage/profile/profile-photo.jpeg'));
-        $this->assertFileExists(public_path('storage/cv/marydev-cv.pdf'));
-
-        $this->get('/storage/profile/profile-photo.jpeg')->assertOk()->assertHeader('Content-Type', 'image/jpeg');
+        $this->get('/media/profile/profile-photo.jpeg')->assertOk()->assertHeader('Content-Type', 'image/jpeg');
     }
 
     public function test_contact_message_can_be_submitted(): void

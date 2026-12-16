@@ -17,13 +17,7 @@
 /public/build
 /public/fonts-manifest.dev.json
 /public/hot
-/public/storage/*
-!/public/storage/profile/
-!/public/storage/cv/
-/public/storage/profile/*
-/public/storage/cv/*
-!/public/storage/profile/profile-photo.jpeg
-!/public/storage/cv/marydev-cv.pdf
+/public/storage
 /storage/*.key
 /storage/pail
 /vendor
