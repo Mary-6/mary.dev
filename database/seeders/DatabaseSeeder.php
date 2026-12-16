@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
         $settings = [
             'brand' => 'MaryDev',
             'full_name' => 'MANYI-JI BIH FRU',
-            'headline' => 'Software Developer | Customer Support Specialist | Copywriter',
+            'headline' => 'Computer Software Engineer | Full-Stack Web Developer | Customer Support Specialist | Copywriter',
             'location' => 'Bamenda, Cameroon',
             'email' => 'bihmary966@gmail.com',
             'phone' => '+237 670 791 391',
@@ -38,8 +38,8 @@ class DatabaseSeeder extends Seeder
             'github' => '',
             'availability' => '1',
             'hero_title' => 'Building Digital Solutions. Creating Better Experiences.',
-            'hero_intro' => 'I’m a technology-oriented professional with a background in Software Engineering, hands-on web development experience, and practical skills in customer support, copywriting and digital operations. I enjoy building useful digital products, solving problems and helping businesses deliver better experiences.',
-            'about' => "My name is MANYI-JI BIH FRU, and I am a Software Engineering student at National Polytechnic University Institute in Bamenda, Cameroon, pursuing a Higher National Diploma (HND) in Software Engineering, which I started in 2024.\n\nI have practical experience in web development, e-commerce website projects, customer assistance, copywriting, IT support and administrative operations. My technical background includes frontend and backend development, database fundamentals, web application development and software project work.\n\nBeyond development, I have experience preparing written content, assisting users, organising digital records and communicating technical information clearly. I am interested in opportunities where I can combine technology, communication, creativity and problem-solving.",
+            'hero_intro' => 'I’m a Computer Software Engineering graduate with a Bachelor’s degree, awarded Second Class Upper Division in 2026. I bring 3 years of reported web development experience, 2 years of reported e-commerce development experience and 2 years of reported copywriting experience. As a full-stack web developer, customer support specialist and copywriter, I build practical digital solutions, solve technical problems and help businesses grow through reliable technology and clear communication.',
+            'about' => "My name is MANYI-JI BIH FRU, and I am a Computer Software Engineering graduate of the National Polytechnic Institute, Bamenda, Cameroon. I earned a Bachelor’s degree in Computer Software Engineering in 2026, graduating with Second Class Upper Division.\n\nI am a technology-driven professional with practical experience in frontend and backend development, e-commerce website development, customer support, copywriting, IT support and digital administration. My technical background includes full-stack web development, database fundamentals, web application development and software project work.\n\nI build digital solutions, solve technical problems, communicate effectively and contribute to business growth. I am interested in opportunities where I can combine technology, communication, creativity and problem-solving to create useful, reliable experiences for users and organisations.",
             'profile_photo' => file_exists(storage_path('app/public/profile/profile-photo.jpeg')) ? 'profile/profile-photo.jpeg' : '',
             'cv_path' => file_exists(storage_path('app/public/cv/marydev-cv.pdf')) ? 'cv/marydev-cv.pdf' : '',
         ];
@@ -81,7 +81,7 @@ class DatabaseSeeder extends Seeder
         }
 
         $education = [
-            ['HIGHER NATIONAL DIPLOMA (HND), SOFTWARE ENGINEERING', 'National Polytechnic University Institute, Bamenda', '2024 – Present', 'Relevant coursework: Database Management, Object-Oriented Programming, Web Design, Networking, Project Management.'],
+            ['BACHELOR’S DEGREE IN COMPUTER SOFTWARE ENGINEERING', 'National Polytechnic Institute, Bamenda, Cameroon', '2026', 'Classification: Second Class Upper Division. Status: Graduated.'],
             ['ADVANCED LEVEL CERTIFICATE, SCIENCE', 'Progressive Comprehensive High School', '2020 – 2023', ''],
         ];
         foreach ($education as $i => [$title,$institution,$period,$details]) {

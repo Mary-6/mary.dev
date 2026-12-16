@@ -17,7 +17,23 @@ class ExampleTest extends TestCase
     {
         $this->seedPortfolio();
 
-        $this->get('/')->assertOk()->assertSee('Building Digital Solutions');
+        $this->get('/')->assertOk()
+            ->assertSee('Building Digital Solutions')
+            ->assertSee('Computer Software Engineer | Full-Stack Web Developer | Customer Support Specialist | Copywriter')
+            ->assertSee('BACHELOR’S DEGREE IN COMPUTER SOFTWARE ENGINEERING')
+            ->assertSee('Second Class Upper Division')
+            ->assertSee('3 years of reported web development experience')
+            ->assertSee('2 years of reported e-commerce development experience')
+            ->assertSee('2 years of reported copywriting experience')
+            ->assertDontSee('HIGHER NATIONAL DIPLOMA')
+            ->assertDontSee('HND');
+    }
+
+    public function test_cv_can_be_downloaded(): void
+    {
+        $this->seedPortfolio();
+
+        $this->get('/cv/download')->assertOk()->assertHeader('Content-Type', 'application/pdf');
     }
 
     public function test_contact_message_can_be_submitted(): void
@@ -59,7 +75,7 @@ class ExampleTest extends TestCase
         $this->actingAs(User::first())->put('/admin/profile', [
             'brand' => 'MaryDev',
             'full_name' => 'MANYI-JI BIH FRU',
-            'headline' => 'Software Developer | Customer Support Specialist | Copywriter',
+            'headline' => 'Computer Software Engineer | Full-Stack Web Developer | Customer Support Specialist | Copywriter',
             'location' => 'Bamenda, Cameroon',
             'email' => 'bihmary966@gmail.com',
             'phone' => '+237 670 791 391',
@@ -79,7 +95,10 @@ class ExampleTest extends TestCase
 
     private function seedPortfolio(): void
     {
-        config(['portfolio.admin_password' => 'TestPassword123!']);
+        config([
+            'portfolio.admin_email' => 'bihmary966@gmail.com',
+            'portfolio.admin_password' => 'TestPassword123!',
+        ]);
         $this->seed();
     }
 }

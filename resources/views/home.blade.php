@@ -78,7 +78,7 @@
 
 <section class="section" id="education">
     <div class="container grid2">
-        <div><span class="kicker">Education</span><h2>Software engineering education with a strong science foundation.</h2></div>
+        <div><span class="kicker">Education</span><h2>Computer software engineering education with a strong science foundation.</h2></div>
         <div class="timeline">@foreach($education as $item)<div class="timeline-item"><strong>{{ $item->title }}</strong><br><span class="muted">{{ $item->institution }} · {{ $item->period }}</span><p>{{ $item->details }}</p></div>@endforeach</div>
     </div>
 </section>

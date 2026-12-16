@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="MaryDev — professional portfolio of MANYI-JI BIH FRU, software developer, customer support specialist and copywriter.">
+    <meta name="description" content="MaryDev — professional portfolio of MANYI-JI BIH FRU, computer software engineer, full-stack web developer, customer support specialist and copywriter.">
     <title>@yield('title', 'MaryDev | MANYI-JI BIH FRU')</title>
     <style>
         :root{--navy:#071a33;--navy2:#0b254a;--blue:#1b8cff;--blue2:#53c6ff;--white:#fff;--grey:#f3f6fa;--ink:#132238;--muted:#63718a;--card:#fff;--line:#dbe4ef;--shadow:0 20px 50px rgba(7,26,51,.11)}
