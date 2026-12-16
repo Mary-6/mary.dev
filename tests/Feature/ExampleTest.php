@@ -40,6 +40,9 @@ class ExampleTest extends TestCase
     {
         $this->seedPortfolio();
 
+        $this->assertFileExists(public_path('storage/profile/profile-photo.jpeg'));
+        $this->assertFileExists(public_path('storage/cv/marydev-cv.pdf'));
+
         $this->get('/storage/profile/profile-photo.jpeg')->assertOk()->assertHeader('Content-Type', 'image/jpeg');
     }
 
